@@ -99,6 +99,18 @@ export function Nav(): JSXElement {
       <Button
         variant="text"
         fa={{
+          icon: "fa-compact-disc",
+          fixedWidth: true,
+        }}
+        to="/karaoke"
+        class={buttonClass()}
+        dataset={{
+          "data-nav-item": "karaoke",
+        }}
+      />
+      <Button
+        variant="text"
+        fa={{
           icon: "fa-crown",
           fixedWidth: true,
         }}

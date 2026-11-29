@@ -159,6 +159,11 @@ export function isModalChained(id: ModalId): boolean {
   return modalState.openModals[id]?.chained === true;
 }
 
+/** Reactive: whether any modal (commandline included) is visible. */
+export function isAnyModalOpen(): boolean {
+  return getCurrentlyOpenModal() !== null;
+}
+
 function getCurrentlyOpenModal(): ModalId | null {
   for (const [id, visibility] of Object.entries(modalState.openModals)) {
     if (visibility?.visible) {

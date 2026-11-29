@@ -4,6 +4,7 @@ import { isAnyPopupVisible } from "../../utils/misc";
 import { navigate } from "../../router/navigate";
 import { restartTest } from "../../test/test-logic";
 import { getRoutePage } from "../../states/router";
+import { requestKaraokeRestart } from "../../states/karaoke";
 import { hotkeys, quickRestartHotkeyMap } from "../../states/hotkeys";
 import { createHotkey } from "./utils";
 import { getConfig } from "../../config/store";
@@ -19,6 +20,8 @@ function quickRestart(e: KeyboardEvent): void {
 
   if (getRoutePage() === "test") {
     void restartTest({ isQuickRestart: !e.shiftKey });
+  } else if (getRoutePage() === "karaoke") {
+    requestKaraokeRestart();
   } else {
     void navigate({ to: "/" });
   }
