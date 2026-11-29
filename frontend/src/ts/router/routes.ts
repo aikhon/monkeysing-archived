@@ -21,6 +21,7 @@ import { AboutPage } from "../components/pages/AboutPage";
 import { AccountSettingsPage } from "../components/pages/account-settings/AccountSettingsPage";
 import { AccountPage } from "../components/pages/account/AccountPage";
 import { FriendsPage } from "../components/pages/connections/FriendsPage";
+import { KaraokePage } from "../components/pages/karaoke/KaraokePage";
 import { LeaderboardPage } from "../components/pages/leaderboard/LeaderboardPage";
 import { LoginPage } from "../components/pages/login/LoginPage";
 import { createRouterPage } from "../components/core/Page";
@@ -73,6 +74,7 @@ export type PageName =
   | "accountSettings"
   | "friends"
   | "leaderboards"
+  | "karaoke"
   | "eventLogViewer";
 
 declare module "@tanstack/solid-router" {
@@ -281,6 +283,14 @@ const leaderboards = createRoute({
   },
 });
 
+// fork feature: karaoke typing against the self-hosted karaoke-api
+const karaoke = createRoute({
+  getParentRoute: () => userDataRoute,
+  path: "/karaoke",
+  staticData: { page: "karaoke" },
+  component: createRouterPage(KaraokePage),
+});
+
 const about = createRoute({
   getParentRoute: () => userDataRoute,
   path: "/about",
@@ -435,6 +445,7 @@ export const routeTree = root.addChildren([
   userDataRoute.addChildren([
     test,
     leaderboards,
+    karaoke,
     about,
     settings,
     login,
