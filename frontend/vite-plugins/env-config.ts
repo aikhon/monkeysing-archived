@@ -32,6 +32,10 @@ export function envConfig(options: {
           recaptchaSiteKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
           quickLoginEmail: options.env["QUICK_LOGIN_EMAIL"],
           quickLoginPassword: options.env["QUICK_LOGIN_PASSWORD"],
+          karaokeApiUrl: fallback(
+            options.env["KARAOKE_API_URL"],
+            "http://localhost:8000",
+          ),
         };
 
         const prodConfig: EnvConfig = {
@@ -44,6 +48,8 @@ export function envConfig(options: {
           quickLoginEmail: undefined,
           quickLoginPassword: undefined,
           clientVersion: options.clientVersion,
+          // prod: karaoke-api serves the build itself (STATIC_DIR), so same origin
+          karaokeApiUrl: options.env["KARAOKE_API_URL"] ?? "",
         };
 
         const envConfig = options.isDevelopment ? devConfig : prodConfig;

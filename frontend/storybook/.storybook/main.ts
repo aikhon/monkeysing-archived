@@ -20,6 +20,7 @@ function stubVirtualEnvConfig(): Plugin {
           recaptchaSiteKey: "",
           quickLoginEmail: undefined,
           quickLoginPassword: undefined,
+          karaokeApiUrl: "http://localhost:8000",
         })};`;
       }
       return undefined;
