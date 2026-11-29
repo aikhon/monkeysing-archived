@@ -28,6 +28,13 @@
   }
 }
 
+// karaoke result chart: draws a line with pathLength="1" and dasharray 1
+@keyframes karaokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes caretFlashSmooth {
   0%,
   100% {
